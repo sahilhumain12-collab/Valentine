@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+<style>
+    * {
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+    }
+
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(#ffe6eb, #ffd6e0);
+        overflow: hidden;
+    }
+
+    .card {
+        text-align: center;
+        background: #fff;
+        padding: 30px;
+        border-radius: 20px;
+        width: 320px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        animation: fade 0.6s ease;
+    }
+
+    @keyframes fade {
+        from { opacity: 0; transform: scale(0.9); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    img {
+        width: 150px;
+        margin-bottom: 15px;
+    }
+
+    h2 {
+        margin: 10px 0;
+    }
+
+    p {
+        color: #666;
+        font-size: 14px;
+    }
+
+    .buttons {
+        margin-top: 20px;
+        position: relative;
+        height: 60px;
+    }
+
+    button {
+        padding: 10px 25px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: 0.2s;
+        position: absolute;
+    }
+
+    #yes {
+        background: #ff4d6d;
+        color: white;
+        left: 40px;
+    }
+
+    #no {
+        background: #eee;
+        left: 170px;
+    }
+
+    /* Teddy animation */
+    .teddy {
+        animation: bounce 1.2s infinite;
+    }
+
+    @keyframes bounce {
+        0%,100% { transform: translateY(0); }
+        50% { transform: translateY(-15px); }
+    }
+</style>
+</head>
+<body>
+
+<div class="card">
+    <img id="image" src="https://i.imgur.com/8Km9tLL.png">
+    <h2 id="title">Will you be my Valentine? 🤗</h2>
+    <p id="text">Lorem ipsum dolor sit amet.</p>
+
+    <div class="buttons">
+        <button id="yes">Yes</button>
+        <button id="no">No</button>
+    </div>
+</div>
+
+<script>
+let stage = 0;
+
+const stages = [
+    {
+        img: "https://i.imgur.com/8Km9tLL.png",
+        title: "Will you be my Valentine? 🤗",
+        text: "Soch lo ache se!"
+    },
+    {
+        img: "https://i.imgur.com/Jz7Zy0K.png",
+        title: "Soch le ache se! 🙄",
+        text: "Itna bhi mushkil nahi hai"
+    },
+    {
+        img: "https://i.imgur.com/1n8aZ1T.png",
+        title: "Ek aur baar soch le! 😣",
+        text: "Ab toh haan bol de"
+    },
+    {
+        img: "https://i.imgur.com/3XjQZ4K.png",
+        title: "Manja na! Kitna bhav khaegi 😭",
+        text: "No option ab mushkil hai"
+    }
+];
+
+const image = document.getElementById("image");
+const title = document.getElementById("title");
+const text = document.getElementById("text");
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+
+noBtn.addEventListener("click", () => {
+    if (stage < 3) {
+        stage++;
+        updateStage();
+    }
+});
+
+function updateStage() {
+    image.src = stages[stage].img;
+    title.innerHTML = stages[stage].title;
+    text.innerHTML = stages[stage].text;
+}
+
+/* Stage 4: No button runs away */
+noBtn.addEventListener("mouseover", () => {
+    if (stage === 3) {
+        const x = Math.random() * 200;
+        const y = Math.random() * 40;
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    }
+});
+
+/* Final YES */
+yesBtn.addEventListener("click", () => {
+    document.querySelector(".card").innerHTML = `
+        <img class="teddy" src="https://i.imgur.com/qIufhof.png">
+        <h2>Hehehehe, I knew it! 😘</h2>
+        <p>I Love You ❤️</p>
+    `;
+});
+</script>
+
+</body>
+</html>
